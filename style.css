@@ -1,0 +1,1009 @@
+:root {
+  --bg-beige: #f3efe6;
+  --grid-line: #dfd9cc;
+  --ink-black: #181818;
+  --win-gray: #e4dfd5;
+  --win-cream: #fbf9f4;
+  --neon-lime: #ccff00;
+  --cobalt-blue: #2347ff;
+  --hot-pink: #ff2a85;
+  --cyber-yellow: #ffe600;
+  --postit-yellow: #fff68f;
+  --postit-pink: #ffb3d9;
+  --postit-mint: #a8ffdb;
+  --shadow-hard: 4px 4px 0px #181818;
+  --shadow-win: 6px 6px 0px #181818;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  font-family: 'Gaegu', 'IBM Plex Sans KR', sans-serif;
+  background-color: var(--bg-beige);
+  /* 힙한 모눈종이 노트 배경 */
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink-black);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* 상단 레트로 메뉴바 */
+.retro-menubar {
+  max-width: 1200px;
+  width: calc(100% - 28px);
+  margin: 12px auto 8px;
+  padding: 8px 14px;
+  background: var(--ink-black);
+  color: #ffffff;
+  border: 3px solid var(--ink-black);
+  box-shadow: var(--shadow-hard);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.menubar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.win-icon {
+  font-size: 1.25rem;
+}
+
+.app-title {
+  font-family: 'IBM Plex Sans KR', monospace;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  color: var(--neon-lime);
+}
+
+.kitsch-badge {
+  background: var(--hot-pink);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 2px 10px;
+  border: 2px solid #fff;
+  transform: rotate(-2deg);
+}
+
+/* 레트로 브루탈리즘 & 윈도우98 버튼 */
+.retro-btn {
+  font-family: 'Gaegu', sans-serif;
+  font-weight: 700;
+  font-size: 1.08rem;
+  background: var(--win-cream);
+  color: var(--ink-black);
+  border: 2.5px solid var(--ink-black);
+  box-shadow: 3px 3px 0px var(--ink-black);
+  padding: 7px 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+}
+
+.retro-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--ink-black);
+  background: #ffffff;
+}
+
+.retro-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--ink-black);
+}
+
+.sound-toggle {
+  background: var(--neon-lime);
+  font-size: 0.94rem;
+  padding: 5px 11px;
+}
+
+.sound-toggle.muted {
+  background: #b8b3a8;
+  color: #4a4a4a;
+}
+
+.menubar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* 레트로 카세트 / 윈앰프 스타일 미니 BGM 플레이어 */
+.bgm-mini-player {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #2b2b2b;
+  border: 2px solid #ffffff;
+  box-shadow: 3px 3px 0px var(--hot-pink);
+  padding: 4px 8px;
+  flex-wrap: wrap;
+}
+
+.cassette-deck {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #0d140d;
+  border: 2px inset #555;
+  padding: 3px 8px;
+  min-width: 175px;
+}
+
+.reel {
+  display: inline-block;
+  font-size: 0.95rem;
+}
+
+.cassette-deck.playing .reel {
+  animation: spinReel 2.2s linear infinite;
+}
+
+@keyframes spinReel {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.lcd-screen {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lcd-track-text {
+  font-family: 'IBM Plex Sans KR', monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--neon-lime);
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.eq-bars i {
+  display: block;
+  width: 3px;
+  height: 3px;
+  background: var(--hot-pink);
+}
+
+.cassette-deck.playing .eq-bars i:nth-child(1) {
+  animation: eqJump 0.45s ease-in-out infinite alternate;
+}
+.cassette-deck.playing .eq-bars i:nth-child(2) {
+  animation: eqJump 0.32s ease-in-out 0.1s infinite alternate;
+  background: var(--neon-lime);
+}
+.cassette-deck.playing .eq-bars i:nth-child(3) {
+  animation: eqJump 0.52s ease-in-out 0.2s infinite alternate;
+  background: var(--cyber-yellow);
+}
+.cassette-deck.playing .eq-bars i:nth-child(4) {
+  animation: eqJump 0.38s ease-in-out 0.05s infinite alternate;
+}
+
+@keyframes eqJump {
+  0% { height: 3px; }
+  100% { height: 12px; }
+}
+
+.bgm-ctrl-btn {
+  padding: 3px 9px;
+  font-size: 0.9rem;
+  background: var(--cyber-yellow);
+  min-width: 32px;
+}
+
+.bgm-ctrl-btn.playing {
+  background: var(--hot-pink);
+  color: #fff;
+}
+
+.bgm-track-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.track-btn {
+  font-family: 'IBM Plex Sans KR', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 7px;
+  background: #d8d2c5;
+  color: #222;
+  box-shadow: 2px 2px 0px #000;
+}
+
+.track-btn.active {
+  background: var(--cobalt-blue);
+  color: #fff;
+  border-color: var(--neon-lime);
+}
+
+.bgm-vol-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px;
+}
+
+.vol-label {
+  font-family: monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cyber-yellow);
+}
+
+.retro-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 64px;
+  height: 8px;
+  background: #111;
+  border: 1.5px solid #fff;
+  cursor: pointer;
+}
+
+.retro-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 16px;
+  background: var(--neon-lime);
+  border: 2px solid #000;
+  cursor: pointer;
+}
+
+.btn-lime {
+  background: var(--neon-lime);
+  color: var(--ink-black);
+}
+.btn-lime:hover {
+  background: #d8ff33;
+}
+
+.btn-pink {
+  background: var(--hot-pink);
+  color: #ffffff;
+}
+.btn-pink:hover {
+  background: #ff4796;
+}
+
+.btn-cobalt {
+  background: var(--cobalt-blue);
+  color: #ffffff;
+}
+.btn-cobalt:hover {
+  background: #3b5bff;
+}
+
+.btn-small {
+  font-size: 0.95rem;
+  padding: 4px 10px;
+  background: var(--cyber-yellow);
+}
+
+/* 메인 데스크탑 레이아웃 */
+.desktop-workspace {
+  max-width: 1200px;
+  width: 100%;
+  margin: 4px auto 26px;
+  padding: 0 14px;
+  display: grid;
+  grid-template-columns: 475px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* 레트로 윈도우 창 공통 */
+.win-window {
+  background: var(--win-gray);
+  border: 3px solid var(--ink-black);
+  box-shadow: var(--shadow-win);
+  display: flex;
+  flex-direction: column;
+}
+
+.win-titlebar {
+  background: var(--cobalt-blue);
+  color: #ffffff;
+  padding: 7px 10px;
+  border-bottom: 3px solid var(--ink-black);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'IBM Plex Sans KR', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.titlebar-sub {
+  background: var(--ink-black);
+  color: var(--neon-lime);
+}
+
+.titlebar-closet {
+  background: var(--hot-pink);
+  color: #ffffff;
+}
+
+.win-title-text {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pixel-dot {
+  color: var(--neon-lime);
+}
+
+.win-controls {
+  display: flex;
+  gap: 4px;
+}
+
+.win-ctrl-box {
+  width: 20px;
+  height: 20px;
+  background: var(--win-cream);
+  color: var(--ink-black);
+  border: 2px solid var(--ink-black);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.win-ctrl-box.close {
+  background: var(--hot-pink);
+  color: #fff;
+}
+
+.sticker-pill {
+  background: var(--neon-lime);
+  color: var(--ink-black);
+  padding: 1px 8px;
+  font-size: 0.78rem;
+  border: 1.5px solid #fff;
+}
+
+.win-status-small {
+  background: var(--ink-black);
+  color: var(--cyber-yellow);
+  padding: 2px 8px;
+  font-size: 0.78rem;
+}
+
+/* 왼쪽 스테이지 윈도우 */
+.stage-window {
+  position: sticky;
+  top: 12px;
+  padding-bottom: 12px;
+}
+
+.stage-status-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 6px;
+  gap: 8px;
+}
+
+.postit-tag {
+  background: var(--postit-yellow);
+  border: 2px solid var(--ink-black);
+  box-shadow: 2px 2px 0px var(--ink-black);
+  padding: 3px 12px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  transform: rotate(-1.5deg);
+}
+
+.doodle-tip {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #333;
+  background: #fff;
+  padding: 2px 9px;
+  border: 1.5px dashed var(--ink-black);
+}
+
+.stage-canvas-wrap {
+  margin: 6px 12px 12px;
+  aspect-ratio: 500 / 540;
+  background: #ffffff;
+  border: 3px solid var(--ink-black);
+  box-shadow: inset 3px 3px 0px rgba(0, 0, 0, 0.12);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.12s ease, outline 0.12s ease;
+}
+
+.stage-canvas-wrap.drag-over {
+  outline: 4px dashed var(--hot-pink);
+  transform: scale(1.01);
+}
+
+#dino-stage-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 킹받게 흐물거리는 까딱까딱 Idle 애니메이션 */
+.dino-idle {
+  transform-origin: 250px 468px;
+  animation: dinoDerpWobble 1.6s steps(4, end) infinite;
+}
+
+@keyframes dinoDerpWobble {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1, 1);
+  }
+  25% {
+    transform: translateY(3px) rotate(-1.6deg) scale(1.025, 0.975);
+  }
+  50% {
+    transform: translateY(-4px) rotate(0.8deg) scale(0.985, 1.018);
+  }
+  75% {
+    transform: translateY(2px) rotate(1.8deg) scale(1.02, 0.98);
+  }
+}
+
+/* 아이템 입힐 때 띠용! 튀는 바운스 */
+.dino-dress-bounce {
+  transform-origin: 250px 468px;
+  animation: dinoKitschPop 0.42s cubic-bezier(0.25, 1.55, 0.45, 1);
+}
+
+@keyframes dinoKitschPop {
+  0% { transform: scale(1, 1) rotate(0deg); }
+  25% { transform: scale(1.12, 0.86) rotate(-4deg); }
+  55% { transform: scale(0.91, 1.11) translateY(-16px) rotate(4deg); }
+  80% { transform: scale(1.04, 0.96) rotate(-2deg); }
+  100% { transform: scale(1, 1) rotate(0deg); }
+}
+
+.stage-action-bar {
+  padding: 0 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+/* 오른쪽 커스텀 & 옷장 컬럼 */
+.wardrobe-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.customizer-body {
+  padding: 12px 14px;
+  background: var(--win-cream);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.custom-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.row-tag {
+  min-width: 76px;
+  background: var(--ink-black);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 4px 10px;
+  text-align: center;
+}
+
+.dino-type-selector {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.dino-tab {
+  flex: 1;
+  min-width: 112px;
+  font-size: 1.02rem;
+  padding: 6px 8px;
+}
+
+.dino-tab.active {
+  background: var(--neon-lime);
+  box-shadow: 2px 2px 0px var(--ink-black);
+  transform: translate(1px, 1px);
+  text-decoration: underline;
+}
+
+/* 피부 컬러 스와치 (낙서 동그라미 느낌) */
+.color-palette {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.color-swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 45% 55% 50% 50% / 52% 46% 54% 48%;
+  border: 2.5px solid var(--ink-black);
+  box-shadow: 2px 2px 0px var(--ink-black);
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.1s ease;
+}
+
+.color-swatch:hover {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+.color-swatch.active {
+  transform: scale(1.16);
+  outline: 2.5px solid var(--hot-pink);
+  outline-offset: 2px;
+}
+
+.color-swatch.active::after {
+  content: '★';
+  font-size: 1rem;
+  color: var(--ink-black);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 짤방 표정 버튼 */
+.expression-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  flex: 1;
+}
+
+.expr-btn {
+  font-size: 0.98rem;
+  padding: 5px 6px;
+  background: #ffffff;
+}
+
+.expr-btn.active {
+  background: var(--postit-pink);
+  color: var(--ink-black);
+}
+
+/* 카테고리 포스트잇 탭 */
+.category-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  padding: 10px 12px 0;
+  background: var(--win-gray);
+}
+
+.cat-tab {
+  font-family: 'Gaegu', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 8px 4px;
+  background: #d5cfc3;
+  color: #333;
+  border: 2.5px solid var(--ink-black);
+  border-bottom: none;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+.cat-tab:hover {
+  background: #ebe6dc;
+}
+
+.cat-tab.active {
+  background: var(--cyber-yellow);
+  color: var(--ink-black);
+  transform: translateY(-2px);
+  box-shadow: 2px -2px 0px var(--ink-black);
+}
+
+/* 아이템 다이어리 노트 그리드 */
+.items-notebook-area {
+  margin: 0 12px;
+  padding: 16px 14px 14px;
+  background-color: var(--win-cream);
+  background-image:
+    radial-gradient(#c6bfb0 1.3px, transparent 1.3px);
+  background-size: 18px 18px;
+  border: 3px solid var(--ink-black);
+  min-height: 310px;
+  max-height: 410px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.items-notebook-area::-webkit-scrollbar {
+  width: 14px;
+}
+
+.items-notebook-area::-webkit-scrollbar-track {
+  background: var(--win-gray);
+  border-left: 2.5px solid var(--ink-black);
+}
+
+.items-notebook-area::-webkit-scrollbar-thumb {
+  background: var(--neon-lime);
+  border: 2.5px solid var(--ink-black);
+}
+
+.items-notebook-area::-webkit-scrollbar-thumb:hover {
+  background: var(--cyber-yellow);
+}
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.item-card {
+  background: #ffffff;
+  border: 2.5px solid var(--ink-black);
+  box-shadow: 3px 3px 0px var(--ink-black);
+  padding: 8px 6px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: grab;
+  position: relative;
+  touch-action: none;
+  transition: transform 0.1s ease, background-color 0.12s ease;
+}
+
+.item-card:nth-child(odd):hover {
+  transform: translate(-2px, -2px) rotate(-1.2deg);
+  background: #fffef5;
+}
+.item-card:nth-child(even):hover {
+  transform: translate(-2px, -2px) rotate(1.2deg);
+  background: #fffef5;
+}
+
+.item-card.equipped {
+  background: var(--postit-mint);
+  box-shadow: 4px 4px 0px var(--cobalt-blue);
+}
+
+.item-card.equipped::after {
+  content: 'PICK!';
+  position: absolute;
+  top: -6px;
+  right: -5px;
+  background: var(--hot-pink);
+  color: #fff;
+  font-family: 'IBM Plex Sans KR', sans-serif;
+  font-weight: 700;
+  font-size: 0.68rem;
+  padding: 2px 6px;
+  border: 2px solid var(--ink-black);
+  transform: rotate(7deg);
+}
+
+.item-thumb {
+  width: 86px;
+  height: 86px;
+  background: #f5f2e9;
+  border: 1.5px dashed #b8b0a0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.item-thumb svg {
+  width: 80px;
+  height: 80px;
+}
+
+.item-name {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink-black);
+  text-align: center;
+  pointer-events: none;
+}
+
+/* 하단 장착템 상태바 */
+.win-statusbar {
+  margin: 10px 12px 12px;
+  padding: 8px 10px;
+  background: #ffffff;
+  border: 2.5px solid var(--ink-black);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-height: 42px;
+}
+
+.status-label {
+  font-weight: 700;
+  font-size: 0.98rem;
+  background: var(--ink-black);
+  color: var(--neon-lime);
+  padding: 2px 8px;
+}
+
+.equipped-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.equip-chip {
+  font-family: 'Gaegu', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: var(--postit-yellow);
+  border: 2px solid var(--ink-black);
+  box-shadow: 2px 2px 0px var(--ink-black);
+  padding: 2px 9px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.equip-chip:hover {
+  background: var(--hot-pink);
+  color: #fff;
+}
+
+/* 드래그 고스트 */
+.drag-ghost {
+  position: fixed;
+  width: 92px;
+  height: 92px;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%) scale(1.18) rotate(-6deg);
+  filter: drop-shadow(4px 4px 0px #181818);
+  display: none;
+}
+
+.drag-ghost.active {
+  display: block;
+}
+
+.drag-ghost svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* 인생네컷 / 폴라로이드 모달 */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 15, 15, 0.68);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+  padding: 16px;
+}
+
+.modal-backdrop.hidden {
+  display: none;
+}
+
+.modal-window {
+  max-width: 430px;
+  width: 100%;
+  animation: modalSnap 0.25s cubic-bezier(0.25, 1.5, 0.5, 1);
+}
+
+@keyframes modalSnap {
+  from { transform: scale(0.8) rotate(-4deg); opacity: 0; }
+  to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.win-close-x {
+  background: var(--hot-pink);
+  color: #fff;
+  border: 2px solid var(--ink-black);
+  width: 24px;
+  height: 24px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.photobooth-body {
+  padding: 20px 18px 18px;
+  background: var(--win-cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.masking-tape {
+  background: var(--neon-lime);
+  border: 2px solid var(--ink-black);
+  padding: 2px 14px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transform: rotate(-2deg);
+  margin-bottom: -10px;
+  z-index: 2;
+  box-shadow: 2px 2px 0px var(--ink-black);
+}
+
+.polaroid-photo-wrap {
+  width: 100%;
+  aspect-ratio: 500 / 610;
+  background: #181818;
+  border: 3px solid var(--ink-black);
+  box-shadow: 4px 4px 0px var(--ink-black);
+  overflow: hidden;
+}
+
+.polaroid-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.meme-caption-control {
+  margin-top: 12px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.meme-input-row {
+  width: 100%;
+}
+
+.retro-input {
+  width: 100%;
+  font-family: 'Gaegu', 'IBM Plex Sans KR', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  padding: 7px 12px;
+  background: var(--postit-yellow);
+  color: var(--ink-black);
+  border: 2.5px solid var(--ink-black);
+  box-shadow: inset 2px 2px 0px rgba(0, 0, 0, 0.12);
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.retro-input:focus {
+  background: #ffffff;
+  border-color: var(--cobalt-blue);
+  box-shadow: 3px 3px 0px var(--cobalt-blue);
+}
+
+.retro-input::placeholder {
+  color: #7a7365;
+  font-weight: 400;
+}
+
+.meme-btn-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.meme-btn-row .retro-btn {
+  flex: 1;
+}
+
+.btn-clear {
+  background: #e8e2d5;
+  color: var(--ink-black);
+}
+.btn-clear:hover {
+  background: #ffd6e0;
+}
+
+.polaroid-date {
+  margin: 6px 0 12px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.polaroid-actions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.polaroid-actions .retro-btn {
+  flex: 1;
+}
+
+/* 파티클 */
+.sparkle-particle {
+  animation: particlePop 0.65s ease-out forwards;
+}
+
+@keyframes particlePop {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.4) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(var(--rot));
+  }
+}
+
+/* 반응형 */
+@media (max-width: 960px) {
+  .desktop-workspace {
+    grid-template-columns: 1fr;
+    max-width: 580px;
+  }
+  .stage-window {
+    position: static;
+  }
+}
+
+@media (max-width: 520px) {
+  .items-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .expression-selector {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cat-tab {
+    font-size: 0.9rem;
+  }
+}

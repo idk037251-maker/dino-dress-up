@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DINO_DRESSUP.EXE - 하찮은 공룡 꾸미기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Galmuri11&family=IBM+Plex+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- 상단 Y2K 레트로 윈도우 타이틀바 헤더 -->
+  <header class="retro-menubar">
+    <div class="menubar-left">
+      <span class="win-icon">💾</span>
+      <span class="app-title">C:\Y2K_DINO\KING_RECEIVING_DRESSUP.EXE</span>
+      <span class="kitsch-badge">★ 하찮음 주의 ★</span>
+    </div>
+    <div class="menubar-right">
+      <!-- 레트로 윈도우 미디어 플레이어 / 카세트 미니 BGM 바 -->
+      <div class="bgm-mini-player" id="bgm-mini-player">
+        <div class="cassette-deck" id="cassette-deck" title="테이프 돌아가는 중">
+          <span class="reel" id="reel-l">💿</span>
+          <div class="lcd-screen">
+            <span class="eq-bars" id="eq-bars">
+              <i></i><i></i><i></i><i></i>
+            </span>
+            <span class="lcd-track-text" id="bgm-status-text">CLICK TO PLAY BGM ♪</span>
+          </div>
+        </div>
+
+        <button id="btn-bgm-toggle" class="retro-btn bgm-ctrl-btn" title="BGM 재생/일시정지">
+          <span id="bgm-play-icon">▶</span>
+        </button>
+
+        <div class="bgm-track-tabs" id="bgm-track-tabs" role="group" aria-label="BGM 트랙 선택">
+          <button class="retro-btn track-btn active" data-track="0" title="Track 1. 멍때리기 좋은 나른하고 힙한 로파이 비트">
+            1.Chill Lo-fi
+          </button>
+          <button class="retro-btn track-btn" data-track="1" title="Track 2. 신나고 통통 튀는 Y2K 레트로 신스팝">
+            2.Y2K Arcade
+          </button>
+          <button class="retro-btn track-btn" data-track="2" title="Track 3. 하찮고 킹받는 느낌의 펑키한 베이스 비트">
+            3.B-Grade Funk
+          </button>
+        </div>
+
+        <div class="bgm-vol-wrap" title="BGM 볼륨 조절">
+          <span class="vol-label">VOL</span>
+          <input type="range" id="bgm-volume" class="retro-slider" min="0" max="100" value="65" aria-label="BGM 볼륨" />
+        </div>
+      </div>
+
+      <button id="btn-sound" class="retro-btn sound-toggle" title="효과음(SFX) ON/OFF">
+        <span id="sound-icon">🔊</span>
+        <span class="btn-label">SFX: ON</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 메인 데스크탑 워크스페이스 -->
+  <main class="desktop-workspace">
+    <!-- 왼쪽: 공룡 프리뷰 윈도우 창 -->
+    <section class="win-window stage-window">
+      <div class="win-titlebar">
+        <div class="win-title-text">
+          <span class="pixel-dot">■</span>
+          <span>PREVIEW_STAGE.BMP - [하찮은 공룡 뷰어]</span>
+        </div>
+        <div class="win-controls">
+          <span class="win-ctrl-box">_</span>
+          <span class="win-ctrl-box">□</span>
+          <span class="win-ctrl-box close">✕</span>
+        </div>
+      </div>
+
+      <!-- 포스트잇 상태바 -->
+      <div class="stage-status-strip">
+        <div class="postit-tag" id="dino-name-tag">🦖 하찮은 티라노</div>
+        <div class="doodle-tip">✎ 클릭 or 드래그해서 대충 입히셈</div>
+      </div>
+
+      <!-- 메인 SVG 낙서 캔버스 -->
+      <div class="stage-canvas-wrap" id="stage-dropzone">
+        <svg id="dino-stage-svg" viewBox="0 0 500 540" xmlns="http://www.w3.org/2000/svg">
+          <defs id="svg-defs">
+            <!-- 손그림 삐뚤빼뚤 낙서 필터 (미세한 스케치 흔들림 효과) -->
+            <filter id="doodle-rough" x="-10%" y="-10%" width="120%" height="120%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" result="noise" seed="3" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+            <!-- 키치 스티커 흰색 테두리 + 그림자 필터 -->
+            <filter id="sticker-outline" x="-20%" y="-20%" width="140%" height="140%">
+              <feMorphology in="SourceAlpha" result="DILATED" operator="dilate" radius="2.5"></feMorphology>
+              <feFlood flood-color="#FFFFFF" flood-opacity="1" result="WHITE"></feFlood>
+              <feComposite in="WHITE" in2="DILATED" operator="in" result="OUTLINE"></feComposite>
+              <feDropShadow in="OUTLINE" dx="3" dy="4" stdDeviation="0" flood-color="#111111" flood-opacity="0.22" result="SHADOW" />
+              <feMerge>
+                <feMergeNode in="SHADOW" />
+                <feMergeNode in="OUTLINE" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- 1. 배경 레이어 -->
+          <g id="layer-bg"></g>
+
+          <!-- 바닥 대충 칠한 연필 그림자 -->
+          <path id="dino-ground-shadow" d="M 135 472 Q 250 456 368 470 Q 375 486 250 489 Q 125 486 135 472 Z" fill="rgba(20, 20, 20, 0.16)" />
+
+          <!-- 2. 공룡 + 아이템 그룹 (킹받게 흐물거리는 Idle 애니메이션) -->
+          <g id="dino-character-group" class="dino-idle">
+            <!-- 등 뒤 아이템 (후드 등판 등) -->
+            <g id="layer-back-item"></g>
+            <!-- 공룡 몸통 -->
+            <g id="layer-dino-body"></g>
+            <!-- 의상 레이어 -->
+            <g id="layer-outfit"></g>
+            <!-- 공룡 얼굴 표정 -->
+            <g id="layer-dino-face"></g>
+            <!-- 얼굴 장식 (픽셀 선글라스, 다크서클 등) -->
+            <g id="layer-face-acc"></g>
+            <!-- 모자 / 머리 위 아이템 -->
+            <g id="layer-hat"></g>
+            <!-- 손에 드는 소품 -->
+            <g id="layer-prop"></g>
+          </g>
+
+          <!-- 3. 낙서 팝 파티클 레이어 -->
+          <g id="layer-particles"></g>
+        </svg>
+      </div>
+
+      <!-- 하단 액션 툴바 -->
+      <div class="stage-action-bar">
+        <button id="btn-random" class="retro-btn btn-lime" title="아무거나 막 입히기">
+          <span>🎲 아무거나 입히기</span>
+        </button>
+        <button id="btn-reset" class="retro-btn btn-pink" title="전부 벗기기">
+          <span>🗑️ 탈의(초기화)</span>
+        </button>
+        <button id="btn-snapshot" class="retro-btn btn-cobalt" title="인생네컷/낙서짤 저장">
+          <span>📸 인생네컷 찍기</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 오른쪽: 다이어리/노트 & 레트로 옷장 창 -->
+    <section class="wardrobe-column">
+      <!-- 1) 공룡 종족 / 컬러 / 짤방 표정 커스텀 윈도우 -->
+      <div class="win-window customizer-window">
+        <div class="win-titlebar titlebar-sub">
+          <div class="win-title-text">
+            <span>✎ DINO_CUSTOM_SETTING.INI</span>
+          </div>
+          <span class="sticker-pill">Ver 2.0_킹받음</span>
+        </div>
+
+        <div class="customizer-body">
+          <div class="custom-row">
+            <span class="row-tag">체형 선택</span>
+            <div class="dino-type-selector" id="dino-type-selector">
+              <button class="retro-btn dino-tab active" data-dino="trex">
+                <span>🦖 똥배 티라노</span>
+              </button>
+              <button class="retro-btn dino-tab" data-dino="tricera">
+                <span>🦕 넙대대 트리케라</span>
+              </button>
+              <button class="retro-btn dino-tab" data-dino="brachio">
+                <span>🦒 흐물목 브라키오</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="custom-row">
+            <span class="row-tag">피부 톤</span>
+            <div class="color-palette" id="color-palette"></div>
+          </div>
+
+          <div class="custom-row">
+            <span class="row-tag">짤방 표정</span>
+            <div class="expression-selector" id="expression-selector"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2) 옷장 아이템 선택 윈도우 (다이어리 스티커북 스타일) -->
+      <div class="win-window closet-window">
+        <div class="win-titlebar titlebar-closet">
+          <div class="win-title-text">
+            <span>📁 WARDROBE_STICKER_BOOK</span>
+          </div>
+          <span class="win-status-small">총 63종 전체 아이템</span>
+        </div>
+
+        <!-- 인덱스 포스트잇 탭 -->
+        <nav class="category-tabs" id="category-tabs" aria-label="옷장 카테고리">
+          <button class="cat-tab active" data-category="hat">
+            <span>🧢 헤어/모자</span>
+          </button>
+          <button class="cat-tab" data-category="outfit">
+            <span>🎽 데일리룩</span>
+          </button>
+          <button class="cat-tab" data-category="face">
+            <span>✨ 얼굴/데코</span>
+          </button>
+          <button class="cat-tab" data-category="prop">
+            <span>🧸 힙한 소품</span>
+          </button>
+          <button class="cat-tab" data-category="bg">
+            <span>🏫 배경테마</span>
+          </button>
+        </nav>
+
+        <!-- 모눈종이 스티커 그리드 -->
+        <div class="items-notebook-area">
+          <div class="items-grid" id="items-grid"></div>
+        </div>
+
+        <!-- 현재 착용 중인 아이템 상태표시줄 -->
+        <div class="win-statusbar" id="equipped-bar">
+          <span class="status-label">장착템:</span>
+          <div class="equipped-chips" id="equipped-chips"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 드래그 앤 드롭 고스트 -->
+  <div id="drag-ghost" class="drag-ghost" aria-hidden="true"></div>
+
+  <!-- 인생네컷 / Y2K 폴라로이드 낙서 프레임 모달 -->
+  <div id="polaroid-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="polaroid-title">
+    <div class="win-window modal-window">
+      <div class="win-titlebar">
+        <div class="win-title-text">
+          <span>📸 PHOTO_BOOTH_PRINT.PNG</span>
+        </div>
+        <button id="btn-close-modal" class="win-close-x" title="닫기">✕</button>
+      </div>
+
+      <div class="photobooth-body">
+        <div class="masking-tape">KEEP OUT // 낙서네컷</div>
+        <div class="polaroid-photo-wrap">
+          <img id="polaroid-img" alt="하찮은 공룡 인생네컷 스냅샷" />
+        </div>
+
+        <div class="meme-caption-control">
+          <div class="meme-input-row">
+            <input
+              type="text"
+              id="meme-custom-input"
+              class="retro-input"
+              maxlength="22"
+              placeholder="프레임에 박을 문구 입력 (최대 22자)"
+              aria-label="인생네컷 커스텀 문구 입력"
+            />
+          </div>
+          <div class="meme-btn-row">
+            <button id="btn-reroll-quote" class="retro-btn btn-small" type="button" title="랜덤 킹받는 문구 뽑기">
+              🎲 랜덤 문구 뽑기
+            </button>
+            <button id="btn-clear-quote" class="retro-btn btn-small btn-clear" type="button" title="문구 지우기 (문구 없음)">
+              ❌ 지우기(문구 없음)
+            </button>
+          </div>
+        </div>
+        <p class="polaroid-date" id="polaroid-date"></p>
+
+        <div class="polaroid-actions">
+          <button id="btn-download-png" class="retro-btn btn-lime">
+            <span>💾 짤방 PNG 저장</span>
+          </button>
+          <button id="btn-close-polaroid" class="retro-btn btn-pink">
+            <span>닫기</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./svg-assets.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
